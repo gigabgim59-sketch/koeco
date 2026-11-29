@@ -1,0 +1,920 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>쇠질 일지 2025–26</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Light-first (dark when chosen with the page toggle or the viewer's explicit dark theme). Layout: phone-first app — three tabs (오늘 / 일지 / 분석) with a fixed bottom tab bar; one column, max 560px */
+:root{
+  --bg:#f2f3f5; --paper:#ffffff; --sunk:#e9ebef; --ink:#15181d; --muted:#626a75; --line:#dde0e5;
+  --accent:#2357d6; --accent-ink:#ffffff; --accent-soft:#e4ebfb;
+  --chest:#d0483a; --back:#2357d6; --shoulder:#d39a1c; --arm:#2e8b5a; --leg:#7b5cc0; --core:#7f8791; --etc:#7f8791;
+  --danger:#c2452d; --ok:#2e8b5a;
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+:root[data-theme="dark"]:not(.pt-light),:root.pt-dark{
+  --bg:#0f1114; --paper:#181b20; --sunk:#22262d; --ink:#eef0f3; --muted:#9aa2ad; --line:#2a2f37;
+  --accent:#6f97ff; --accent-ink:#0d1220; --accent-soft:#1c2740;
+  --chest:#f07563; --back:#6f97ff; --shoulder:#ecbb4f; --arm:#5ec98d; --leg:#a98cf0; --core:#9aa2ad; --etc:#9aa2ad;
+  --danger:#f2876f; --ok:#5ec98d;
+  color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.app{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px calc(92px + env(safe-area-inset-bottom,0px))}
+.view{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:6px}
+.top h1{font-size:1.75rem;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.2}
+.top .sub{font-size:.8rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.card{background:var(--paper);border-radius:var(--r);padding:14px;min-width:0}
+.section-label{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.06em;margin:6px 2px -4px}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.tabbar-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbtn{background:none;border:0;padding:9px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:.72rem;font-weight:600;cursor:pointer}
+.tabbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbtn[aria-selected="true"]{color:var(--accent)}
+
+/* today */
+.themebtn{width:40px;height:40px;flex:none;border:0;border-radius:999px;background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.themebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.topr{display:flex;gap:8px;align-items:center}
+.datebtn{position:relative;display:inline-flex;align-items:center;gap:6px;background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.datebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.status{font-size:.78rem;color:var(--muted);min-height:1.2em;margin:0 2px}
+.status.err{color:var(--danger)}
+.xcard{background:var(--paper);border-radius:var(--r);overflow:hidden;border:2px solid transparent}
+.xcard.active{border-color:var(--accent)}
+.xhead{width:100%;background:none;border:0;display:flex;align-items:center;gap:10px;padding:13px 14px;text-align:left;cursor:pointer}
+.xhead .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.xhead .nm{font-weight:700;font-size:1.02rem;flex:1;min-width:0}
+.xhead .nm small{font-weight:500;color:var(--muted);font-size:.78rem;margin-left:4px}
+.xhead .cnt{font-family:var(--f-num);font-size:.85rem;color:var(--muted)}
+.sets{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+.sets:empty{display:none}
+.chip{border:0;background:var(--sunk);border-radius:8px;padding:6px 9px;font-family:var(--f-num);font-size:.85rem;cursor:pointer;display:inline-flex;align-items:baseline;gap:5px}
+.chip i{font-style:normal;font-size:.68rem;color:var(--muted)}
+.chip.sel{background:var(--danger);color:#fff}
+.chip.sel i{color:#fff}
+.ctl{border-top:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px}
+.ctl-row{display:flex;flex-direction:column;gap:6px}
+.ctl-row .lab{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);font-weight:600}
+.stepper{display:grid;grid-template-columns:60px 1fr 60px;gap:8px}
+.stepper button{height:56px;border:0;border-radius:12px;background:var(--sunk);font-size:1.5rem;font-weight:500;cursor:pointer;touch-action:manipulation}
+.stepper button:active{background:var(--line)}
+.stepper input{height:56px;width:100%;min-width:0;text-align:center;border:0;border-radius:12px;background:var(--sunk);color:var(--ink);font-family:var(--f-num);font-size:1.7rem;font-weight:600}
+.toggle{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.logbtn{height:60px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:1.08rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.logbtn:active{transform:scale(.99)}
+.hint{font-size:.78rem;color:var(--muted);margin:0}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:600;font-size:.85rem;padding:6px 2px;cursor:pointer}
+.linkbtn.danger{color:var(--danger)}
+.addbtn{height:56px;border:2px dashed var(--line);background:none;border-radius:var(--r);font-weight:700;color:var(--accent);cursor:pointer;font-size:1rem}
+.rowbtns{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.empty-today{text-align:center;padding:28px 16px;color:var(--muted)}
+.empty-today b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+.locinput{width:100%;border:0;border-radius:10px;background:var(--paper);color:var(--ink);padding:10px 12px;font:inherit;font-size:.9rem}
+.oldnote{font-size:.82rem;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 12px}
+
+/* sheet */
+.backdrop{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86vh;display:flex;flex-direction:column;background:var(--paper);border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.sheet-in{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0;flex:1}
+.sheet-head{padding:10px 16px 10px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.grip{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+.sheet-head .t{display:flex;justify-content:space-between;align-items:center}
+.sheet-head h2{font-size:1.1rem;margin:0}
+.search{width:100%;border:0;border-radius:10px;background:var(--sunk);color:var(--ink);padding:11px 12px;font:inherit}
+.sheet-body{overflow-y:auto;padding:6px 16px 18px;-webkit-overflow-scrolling:touch}
+.grp{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.05em;margin:14px 0 4px}
+.pick{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.98rem}
+.pick .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.pick span:last-child{margin-left:auto;font-size:.75rem;color:var(--muted)}
+textarea{width:100%;min-height:200px;border:0;border-radius:10px;background:var(--sunk);color:var(--ink);padding:12px;font-family:var(--f-num);font-size:.9rem;resize:vertical}
+.primary{height:52px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;width:100%}
+
+/* journal */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sunk);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:8px;border-radius:8px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.calhead{display:flex;align-items:center;justify-content:space-between}
+.calhead b{font-size:1.05rem}
+.iconbtn{width:40px;height:40px;border:0;border-radius:10px;background:var(--sunk);cursor:pointer;font-size:1.1rem}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.wd{text-align:center;font-size:.7rem;color:var(--muted);font-weight:600;padding-bottom:2px}
+.day{aspect-ratio:1/1.08;max-width:100%;border:0;border-radius:10px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;gap:4px;cursor:pointer;font-family:var(--f-num);font-size:.85rem;min-width:0}
+.day.has{background:var(--sunk);font-weight:600}
+.day.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.day.today span{color:var(--accent);font-weight:700}
+.day .dd{display:flex;gap:2px}
+.day .dd i{width:5px;height:5px;border-radius:50%}
+.day.out{visibility:hidden}
+.monthsum{font-size:.8rem;color:var(--muted);margin-top:8px}
+.detail{display:flex;flex-direction:column;gap:2px}
+.detail h3{margin:0 0 6px;font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:.66rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px}
+.ex{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}
+.ex b{font-weight:600;border-left:3px solid var(--c);padding-left:8px}
+.ex b small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.ex span{font-family:var(--f-num);font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.mhead{font-weight:700;font-size:.85rem;margin:10px 2px 0;color:var(--muted)}
+details.lrow{background:var(--paper);border-radius:12px}
+details.lrow summary{list-style:none;cursor:pointer;padding:11px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.lrow summary::-webkit-details-marker{display:none}
+.ldate{font-family:var(--f-num);font-weight:600;font-size:.9rem;display:flex;flex-direction:column;line-height:1.2}
+.ldate small{font-family:var(--f-body);font-weight:500;color:var(--muted);font-size:.72rem}
+.lnames{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnames .dd{display:inline-flex;gap:3px;margin-right:6px;vertical-align:1px}
+.lnames .dd i{width:7px;height:7px;border-radius:50%}
+.lsets{font-family:var(--f-num);font-size:.78rem;color:var(--muted)}
+details.lrow .detail{padding:0 14px 10px}
+
+/* analysis */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:var(--paper);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.stat b{font-family:var(--f-num);font-size:1.4rem;font-weight:600}
+.stat span{font-size:.75rem;color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:8px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;margin-top:8px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+.chartbox{position:relative;height:220px;margin-top:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.pill{flex:none;border:0;background:var(--sunk);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.pill:disabled{opacity:.45;cursor:not-allowed}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.7rem;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right}
+ul.notes{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.flag{color:var(--danger);font-weight:700}
+.foot{font-size:.74rem;color:var(--muted)}
+h2.h{font-size:1rem;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+  <!-- TODAY -->
+  <section class="view" id="v-today"></section>
+  <!-- JOURNAL -->
+  <section class="view" id="v-journal" hidden>
+    <div class="top"><div><h1>일지</h1><div class="sub" id="jsub"></div></div><button class="themebtn" type="button"></button></div>
+    <div class="seg" role="group" aria-label="보기 방식">
+      <button type="button" id="segCal" aria-pressed="true">달력</button>
+      <button type="button" id="segList" aria-pressed="false">목록</button>
+    </div>
+    <div id="calView" class="view">
+      <div class="card">
+        <div class="calhead">
+          <button class="iconbtn" type="button" id="calPrev" aria-label="이전 달">‹</button>
+          <b id="calTitle"></b>
+          <button class="iconbtn" type="button" id="calNext" aria-label="다음 달">›</button>
+        </div>
+        <div class="calgrid" id="calGrid"></div>
+        <div class="monthsum" id="monthSum"></div>
+      </div>
+      <div id="calDetail"></div>
+    </div>
+    <div id="listView" class="view" hidden>
+      <input type="search" class="search" id="listQ" placeholder="운동 이름으로 찾기 (예: 벤치)" aria-label="운동 이름으로 찾기">
+      <div id="listBody" class="view" style="gap:8px"></div>
+    </div>
+  </section>
+  <!-- ANALYSIS -->
+  <section class="view" id="v-stats" hidden>
+    <div class="top"><div><h1>분석</h1><div class="sub" id="ssub"></div></div><button class="themebtn" type="button"></button></div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h2 class="h">부위별 세트 비율</h2>
+      <div class="bar" id="partbar" role="img" aria-label="부위별 세트 비율"></div>
+      <div class="legend" id="partlegend"></div>
+      <div class="chartbox"><canvas id="monthChart" aria-label="월별 부위별 세트 수"></canvas></div>
+    </div>
+    <div class="card">
+      <h2 class="h">기록 흐름</h2>
+      <div class="chips" id="liftChips" role="group" aria-label="운동 선택" style="margin-top:8px"></div>
+      <div class="chartbox"><canvas id="liftChart" aria-label="월별 추정 1RM"></canvas></div>
+      <p class="hint">실선은 월별 최고 추정 1RM(무게×(1+횟수÷30)), 점선은 그 달 최고 사용 무게예요.</p>
+    </div>
+    <div class="card">
+      <h2 class="h">최고 기록 <span class="muted small">10/16까지</span></h2>
+      <div class="tbl-wrap"><table><thead><tr><th>운동</th><th class="r">최고</th><th class="r">최근 작업 세트</th></tr></thead><tbody id="prTable"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2 class="h">눈에 띈 점 <span class="muted small">10/16까지</span></h2>
+      <ul class="notes" style="margin-top:8px">
+        <li>등이 51%, 가슴 32%. 턱걸이만 전체 세트의 27%예요.</li>
+        <li>어깨는 프레스만 있고 사이드·리어 델트 운동이 없어요. 삼두 직접 운동은 1년에 2번이에요.</li>
+        <li><span class="flag">벤치는 1년째 정체</span>(추정 1RM 80~93kg). 반면 체스트프레스·티바로우·랫풀 내로우는 10월에 최고 기록이 나왔어요.</li>
+        <li>턱걸이는 100회 하던 날이 많았는데 8월 말 이후 25~35회로 줄었어요.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="h">백업 내려받기</h2>
+      <p class="hint" style="margin:6px 0 10px">기존 1년치와 새로 추가한 기록 전체를 파일로 받아요. 가끔 받아 두면 페이지에 문제가 생겨도 기록이 남아요.</p>
+      <div class="rowbtns" id="backupBtns" style="justify-content:flex-start;gap:10px">
+        <button class="pill" type="button" id="dlCsv">엑셀용 (.csv)</button>
+        <button class="pill" type="button" id="dlTxt">텍스트 (.txt)</button>
+      </div>
+      <p class="status" id="dlMsg"></p>
+    </div>
+    <p class="foot">'ㅇ'은 10회 1세트, 오타·띄어쓰기만 통일했고 '씩'은 한쪽 무게예요. 총 횟수만 적힌 날은 10회를 1세트로 환산했어요.</p>
+  </section>
+</div>
+
+<style>
+.plan-day{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--paper)}
+.plan-day h3{margin:0 0 4px;font-size:1.02rem}.plan-item{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.plan-item input{width:19px;height:19px;accent-color:var(--accent);margin-top:4px}.plan-item.done .plan-name{text-decoration:line-through;opacity:.6}
+.plan-name{font-weight:650}.plan-detail{font-size:.8rem;color:var(--muted)}.plan-note{font-size:.82rem;color:var(--muted);margin-top:5px}
+.plan-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.plan-controls select,.plan-controls button{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:8px 10px;color:var(--ink);font:inherit}
+.plan-progress{height:8px;background:var(--sunk);border-radius:8px;overflow:hidden;margin:9px 0}.plan-progress>div{height:100%;background:var(--accent);transition:width .2s}
+</style>
+<div class="app view" id="v-plan" hidden>
+  <div class="top"><div><div class="sub">2026.09–11 운동 기록 기반 · 8주</div><h1>근비대 운동 계획</h1></div></div>
+  <section class="card"><strong>목표와 제외 조건</strong><p class="small muted">근육량 증가를 최우선으로 합니다. 벤치프레스 중량 향상 및 가슴 플라이(케이블·펙덱 포함)는 프로그램에서 제외했습니다. 모든 중량은 동일 기구·동일 자세를 전제로 한 시험 시작값입니다.</p><div class="plan-controls"><label for="planWeek">진행 주차</label><select id="planWeek" aria-label="진행 주차"></select><button type="button" id="planReset">이번 주 체크 초기화</button></div><div class="plan-progress"><div id="planBar" style="width:0%"></div></div><div id="planCount" class="small muted"></div></section>
+  <section class="card"><strong>주간 구성</strong><p class="small muted">월 가슴 A · 화 등 A · 수 휴식 · 목 어깨·팔 · 금 휴식 · 토 가슴·등 B · 일 휴식</p><div id="planDays"></div></section>
+  <section class="card"><strong>중량·세트 조절 기준</strong><p class="small">1–2주: 세트마다 2–3회 여유(RIR) 확보. 3–6주: 같은 자세로 반복 상한에 도달하면 기구 단위에 맞춰 소폭 증량. 7주: 피로 누적 시 세트 30–50% 감량. 8주: 동일 기구·자세·휴식 시간으로 성과 비교.</p><p class="small muted">복합 운동 휴식 2–3분, 고립 운동 1–2분. 통증이 있으면 해당 운동을 중단하고 중량·가동범위를 재평가하세요. 주간 세트는 가슴 16, 등 17, 어깨 9, 이두 5, 삼두 2(간접 자극 제외)입니다. 회복이 부족하면 먼저 가슴·등에서 각 2–4세트 감량하세요.</p></section>
+</div>
+<nav class="tabbar" aria-label="화면 전환"><div class="tabbar-in" role="tablist">
+  <button class="tabbtn" role="tab" type="button" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>오늘</button>
+  <button class="tabbtn" role="tab" type="button" data-tab="journal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일지</button>
+  <button class="tabbtn" role="tab" type="button" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>분석</button>
+  <button class="tabbtn" role="tab" type="button" data-tab="plan" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>운동 계획</button>
+</div></nav>
+
+<div id="sheetRoot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const BASE = [{"date":"2025-10-12","loc":"","entries":[{"name":"벤치프레스","variant":"","w":80,"perside":false,"reps":[3],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[12,12,12],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":7,"perside":false,"reps":[12,12,12],"total":null,"part":"팔"}]},{"date":"2025-10-18","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[7,7,7],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":60,"perside":false,"reps":[10,10],"total":null,"part":"등"},{"name":"이지바 컬","variant":"","w":10,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"}]},{"date":"2025-10-21","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":80,"perside":true,"reps":[7],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":70,"perside":true,"reps":[7,7,7],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"이지바 컬","variant":"","w":20,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"}]},{"date":"2025-10-23","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":80,"perside":false,"reps":[3],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[7,7],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"이지바 컬","variant":"","w":10,"perside":false,"reps":[12],"total":null,"part":"팔"},{"name":"이지바 컬","variant":"","w":15,"perside":false,"reps":[12,12,12,12],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":null,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"}]},{"date":"2025-10-24","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"}]},{"date":"2025-10-27","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"시티드로우","variant":"한손","w":75,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":80,"perside":false,"reps":[1],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[5,5,5,5,5],"total":null,"note":"여러 번 끊어서","part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2025-10-28","loc":"집","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"2칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"},{"name":"이지바 컬","variant":"","w":13,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"}]},{"date":"2025-10-29","loc":"","entries":[{"name":"레그익스텐션","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"하체"},{"name":"레그익스텐션","variant":"","w":65,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"하체"},{"name":"레그익스텐션","variant":"","w":45,"perside":false,"reps":[20,20,20,20],"total":null,"part":"하체"}]},{"date":"2025-10-30","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":70,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[10,10],"total":null,"part":"가슴"}]},{"date":"2025-11-01","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2025-11-02","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[10,10,10,10,10,10,10,10,10,10],"total":null,"part":"등"},{"name":"이지바 컬","variant":"","w":10.5,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"}]},{"date":"2025-11-03","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"시티드로우","variant":"","w":45,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"시티드로우","variant":"","w":50,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"시티드로우","variant":"","w":45,"perside":false,"reps":[10],"total":null,"part":"등"}]},{"date":"2025-11-05","loc":"","entries":[{"name":"인클라인 벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2025-11-13","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"2칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"}]},{"date":"2025-11-18","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[20],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"2칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2025-11-19","loc":"","entries":[{"name":"인클라인 벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":50,"perside":true,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"윗몸일으키기","variant":"","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"복근"},{"name":"윗몸일으키기","variant":"보조","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"복근"}]},{"date":"2025-11-21","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"2칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"},{"name":"이지바 컬","variant":"","w":23,"perside":false,"reps":[10],"total":null,"part":"팔"},{"name":"이지바 컬","variant":"","w":23,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"},{"name":"숄더프레스","variant":"","w":10,"perside":false,"reps":[10,10,10],"total":null,"part":"어깨"},{"name":"윗몸일으키기","variant":"","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"복근"},{"name":"윗몸일으키기","variant":"보조","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"복근"}]},{"date":"2025-11-24","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"시티드로우","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[8,8,8,8,8],"total":null,"part":"가슴"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[8],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[8,8],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2025-11-28","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"}]},{"date":"2025-12-01","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[8],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":50,"perside":false,"reps":[4,4,4],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[8,8,8],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"이지바 컬","variant":"","w":25,"perside":false,"reps":[8,8,8,8,8],"total":null,"part":"팔"}]},{"date":"2025-12-03","loc":"","entries":[{"name":"윗몸일으키기","variant":"","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"복근"},{"name":"윗몸일으키기","variant":"보조","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"복근"}]},{"date":"2025-12-04","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7],"total":null,"part":"등"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10],"total":null,"part":"가슴"}]},{"date":"2025-12-06","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2025-12-10","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"}]},{"date":"2025-12-15","loc":"","entries":[{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":50,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[10,10,10,10,10,10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2025-12-16","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2025-12-17","loc":"","entries":[{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"가슴"},{"name":"체스트프레스 (화명)","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스 (화명)","variant":"","w":45,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"체스트프레스 (화명)","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"이지바 컬","variant":"","w":26,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"팔"}]},{"date":"2025-12-29","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"의자","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-01-03","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":55,"perside":false,"reps":[6],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[13,13,13,13,13],"total":null,"part":"팔"}]},{"date":"2026-01-04","loc":"","entries":[{"name":"턱걸이","variant":"중량 +10kg","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"턱걸이","variant":"중량 +5kg","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"1칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-01-05","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"오버헤드프레스","variant":"","w":5,"perside":true,"reps":[20,20,20,20,20],"total":null,"part":"어깨"},{"name":"레터럴 로우 머신","variant":"","w":40,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":50,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":40,"perside":true,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2026-01-06","loc":"","entries":[{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"양손 동시","w":40,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"한쪽씩","w":60,"perside":false,"reps":[10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"한쪽씩","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2026-01-07","loc":"","entries":[{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":60,"perside":false,"reps":[2,2,2,2,2],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":50,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-01-09","loc":"","entries":[{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":60,"perside":false,"reps":[3,3,3,3,3],"total":null,"part":"가슴"},{"name":"인클라인 벤치프레스","variant":"","w":50,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"양손 동시","w":40,"perside":true,"reps":[10,10],"total":null,"part":"등"},{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"}]},{"date":"2026-01-15","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[7,10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":80,"perside":false,"reps":[3],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[3,3],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10,10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"한쪽만","w":20,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"해머컬","variant":"","w":11,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":7,"perside":false,"reps":[10,10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-01-16","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"양손 동시","w":40,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-01-20","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-01-27","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10,10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-01-30","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":40,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"숄더프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"}]},{"date":"2026-01-31","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"}]},{"date":"2026-02-03","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[15,15,15,15,15],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"체스트프레스","variant":"","w":75,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"},{"name":"이지바 컬","variant":"","w":20,"perside":false,"reps":[15,15,15,15,15],"total":null,"part":"팔"}]},{"date":"2026-02-05","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":70,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10,10],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":50,"perside":false,"reps":[7,7,7],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":40,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"}]},{"date":"2026-02-06","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"}]},{"date":"2026-02-07","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-02-11","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"숄더프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":65,"perside":false,"reps":[10,10],"total":null,"part":"가슴"}]},{"date":"2026-02-12","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"숄더프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"체스트프레스","variant":"","w":65,"perside":false,"reps":[6,6,6,6,6],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[9,9,9,9,9],"total":null,"part":"가슴"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-02-13","loc":"","entries":[{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":25,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-02-14","loc":"","entries":[{"name":"숄더프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10,10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-02-21","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-03-04","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"인클라인 벤치프레스","variant":"","w":null,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-03-12","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[3],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-03-20","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"}]},{"date":"2026-03-21","loc":"","entries":[{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[6,7,5],"total":null,"part":"가슴"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"의자","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"가슴"}]},{"date":"2026-03-22","loc":"","entries":[{"name":"팔굽혀펴기","variant":"높이","w":null,"perside":false,"reps":[20,20,20,20],"total":null,"part":"가슴"}]},{"date":"2026-04-07","loc":"","entries":[{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"가슴"},{"name":"체스트프레스","variant":"","w":55,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"높이","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"가슴"}]},{"date":"2026-04-08","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"가슴"}]},{"date":"2026-04-14","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"가슴"}]},{"date":"2026-04-15","loc":"","entries":[{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-04-19","loc":"","entries":[{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"가슴"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"등"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"}]},{"date":"2026-04-26","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"의자","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-04-27","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5,5,4],"total":null,"part":"가슴"}]},{"date":"2026-04-29","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":20,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-04-30","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":65,"perside":false,"reps":[10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-05-02","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[],"total":100,"note":"총 횟수만 기록","part":"등"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"팔굽혀펴기","variant":"높이","w":null,"perside":false,"reps":[],"total":72,"note":"총 횟수만 기록","part":"가슴"}]},{"date":"2026-05-03","loc":"","entries":[{"name":"랫풀다운","variant":"","w":62,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-05-05","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"랫풀다운","variant":"","w":62,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-05-07","loc":"","entries":[{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[20],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[20],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-05-08","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-05-09","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"랫풀다운","variant":"","w":62,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-05-10","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":12.5,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"삼두","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-05-13","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"}]},{"date":"2026-05-21","loc":"","entries":[{"name":"숄더프레스","variant":"","w":10,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"랫풀다운","variant":"","w":62,"perside":false,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2026-06-11","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"1칸 +10kg","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-06-16","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"인클라인 벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-06-17","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":15,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"어깨"}]},{"date":"2026-06-22","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":15,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"어깨"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":80,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"팔굽혀펴기","variant":"1칸 +10kg","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-06-29","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":15,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"어깨"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-07-04","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5,5,5,5,5,5],"total":null,"part":"등"},{"name":"랫풀다운","variant":"","w":62,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"등"},{"name":"체스트프레스 (화명)","variant":"","w":55,"perside":false,"reps":[7],"total":null,"part":"가슴"},{"name":"체스트프레스 (화명)","variant":"","w":60,"perside":false,"reps":[7,7,7,7],"total":null,"part":"가슴"},{"name":"팔굽혀펴기","variant":"1칸 +10kg","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5,5,5],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":70,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"해머컬","variant":"","w":12,"perside":false,"reps":[10,10],"total":null,"part":"팔"},{"name":"해머컬","variant":"","w":10,"perside":false,"reps":[10,10,10],"total":null,"part":"팔"},{"name":"삼두","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-07-07","loc":"","entries":[{"name":"팔굽혀펴기","variant":"1칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-07-11","loc":"","entries":[{"name":"팔굽혀펴기","variant":"1칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-07-30","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[],"total":50,"note":"총 횟수만 기록","part":"어깨"}]},{"date":"2026-08-08","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10,10,10,10],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":30,"perside":true,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[5,5,5],"total":null,"part":"등"}]},{"date":"2026-08-10","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[],"total":100,"note":"총 횟수만 기록","part":"등"},{"name":"팔굽혀펴기","variant":"1칸","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,12],"total":null,"part":"가슴"}]},{"date":"2026-08-15","loc":"","entries":[{"name":"팔굽혀펴기","variant":"1칸","w":null,"perside":false,"reps":[20,20,20,20,20],"total":null,"part":"가슴"}],"undated":true},{"date":"2026-08-23","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[],"total":50,"note":"총 횟수만 기록","part":"어깨"},{"name":"체스트프레스","variant":"","w":65,"perside":false,"reps":[],"total":35,"note":"총 횟수만 기록","part":"가슴"}]},{"date":"2026-08-24","loc":"","entries":[{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"티바로우","variant":"","w":15,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"레터럴 로우로우 머신","variant":"","w":30,"perside":true,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[],"total":50,"note":"총 횟수만 기록","part":"가슴"}]},{"date":"2026-08-29","loc":"","entries":[{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[],"total":25,"note":"총 횟수만 기록","part":"등"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스 (화명)","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[4],"total":null,"part":"가슴"}]},{"date":"2026-08-30","loc":"","entries":[{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"가슴"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"}]},{"date":"2026-09-06","loc":"","entries":[{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":70,"perside":false,"reps":[],"total":40,"note":"총 횟수만 기록","part":"등"},{"name":"티바로우","variant":"세로그립","w":20,"perside":false,"reps":[],"total":60,"note":"총 횟수만 기록","part":"등"},{"name":"오버헤드프레스","variant":"","w":15,"perside":true,"reps":[],"total":50,"note":"총 횟수만 기록","part":"어깨"}]},{"date":"2026-09-07","loc":"","entries":[{"name":"티바로우","variant":"세로그립","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"가슴"},{"name":"체스트프레스 (화명)","variant":"","w":50,"perside":false,"reps":[],"total":30,"note":"총 횟수만 기록","part":"가슴"}]},{"date":"2026-09-19","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[],"total":50,"note":"총 횟수만 기록","part":"어깨"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[],"total":25,"note":"총 횟수만 기록","part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,8],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"}]},{"date":"2026-09-20","loc":"","entries":[{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[],"total":50,"note":"총 횟수만 기록","part":"등"}]},{"date":"2026-09-27","loc":"","entries":[{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10],"total":null,"part":"가슴"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":70,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"디클라인 머신","variant":"","w":30,"perside":true,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":65,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-10-01","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[8,8],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":50,"perside":true,"reps":[2],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[8,8],"total":null,"part":"가슴"},{"name":"디클라인 머신","variant":"","w":30,"perside":true,"reps":[8,8],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":65,"perside":false,"reps":[5],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":55,"perside":false,"reps":[10,10],"total":null,"part":"가슴"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"}]},{"date":"2026-10-02","loc":"","entries":[{"name":"오버헤드프레스","variant":"","w":10,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"턱걸이","variant":"","w":null,"perside":false,"reps":[7,7,7,7,7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":30,"perside":false,"reps":[10,10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":30,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[7,7,7],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[8,8,8,8,8],"total":null,"part":"가슴"},{"name":"팔굽혀펴기","variant":"","w":null,"perside":false,"reps":[12,12,12,12,12,12,12,12,4],"total":null,"part":"가슴"}]},{"date":"2026-10-04","loc":"","entries":[{"name":"레그익스텐션","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"하체"},{"name":"레그익스텐션","variant":"","w":65,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"하체"},{"name":"체스트프레스","variant":"","w":70,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":50,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":30,"perside":true,"reps":[10],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":40,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":30,"perside":true,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":40,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"바이셉컬 머신","variant":"","w":25,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-10-05","loc":"","entries":[{"name":"숄더프레스 머신","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"어깨"},{"name":"숄더프레스 머신","variant":"","w":50,"perside":false,"reps":[8],"total":null,"part":"어깨"},{"name":"숄더프레스 머신","variant":"","w":45,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"숄더프레스 머신","variant":"","w":35,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"체스트프레스","variant":"","w":80,"perside":false,"reps":[2],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":55,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"랫풀다운 (내로우)","variant":"","w":60,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"리버스컬","variant":"","w":15,"perside":false,"reps":[15,15,15,15,15,15,15,15,15,15],"total":null,"part":"팔"},{"name":"바이셉컬 머신","variant":"","w":25,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-10-06","loc":"","entries":[{"name":"랫풀다운 (내로우)","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":80,"perside":false,"reps":[4,4,4],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":50,"perside":false,"reps":[7],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[7,7,7,7],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":20,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":40,"perside":false,"reps":[10,10,10,10],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"리버스컬","variant":"","w":15,"perside":false,"reps":[15,15,15,15,15],"total":null,"part":"팔"},{"name":"바이셉컬 머신","variant":"","w":30,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-10-07","loc":"지원탕","entries":[{"name":"벤치프레스","variant":"","w":80,"perside":false,"reps":[2],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":100,"perside":false,"reps":[0],"total":null,"note":"실패(들리지 않음)","part":"가슴"},{"name":"벤치프레스","variant":"","w":70,"perside":false,"reps":[7,7,7],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":50,"perside":false,"reps":[10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"숄더프레스 머신","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"랫풀다운 (내로우)","variant":"","w":75,"perside":false,"reps":[2],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":70,"perside":false,"reps":[5,5,5],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"리버스컬","variant":"","w":15,"perside":false,"reps":[15,15,15,15,15],"total":null,"part":"팔"},{"name":"추감기","variant":"","w":6.5,"perside":false,"reps":[10],"total":null,"part":"팔"}]},{"date":"2026-10-10","loc":"","entries":[{"name":"벤치프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[8],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":50,"perside":true,"reps":[2],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":45,"perside":true,"reps":[2],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[2,2],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"디클라인 머신","variant":"","w":20,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"랫풀다운 (내로우)","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":70,"perside":false,"reps":[5,5,5],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":50,"perside":true,"reps":[5,5,5],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":35,"perside":true,"reps":[10,10,10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":40,"perside":false,"reps":[7],"total":null,"part":"등"}]},{"date":"2026-10-11","loc":"","entries":[{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":60,"perside":false,"reps":[5,5,5],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":40,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"}]},{"date":"2026-10-12","loc":"","entries":[{"name":"숄더프레스 머신","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"어깨"},{"name":"숄더프레스 머신","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"note":"윗가슴 자극","part":"어깨"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":50,"perside":true,"reps":[5],"total":null,"part":"가슴"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10,10,10,10],"total":null,"part":"가슴"},{"name":"벤치프레스","variant":"","w":40,"perside":false,"reps":[12,12,12,12,12],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"}]},{"date":"2026-10-14","loc":"","entries":[{"name":"랫풀다운 (내로우)","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":70,"perside":false,"reps":[5],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":80,"perside":false,"reps":[3],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":70,"perside":false,"reps":[5,5,5],"total":null,"part":"등"},{"name":"랫풀다운 (내로우)","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"랫풀다운 (맥그립)","variant":"","w":50,"perside":false,"reps":[10],"total":null,"part":"등"},{"name":"랫풀다운 (맥그립)","variant":"","w":60,"perside":false,"reps":[10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":40,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"티바로우","variant":"","w":20,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"디와이로우","variant":"","w":40,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"하이로우","variant":"","w":40,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"레터럴 로우 머신","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"체스트프레스","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"리버스컬","variant":"","w":15,"perside":false,"reps":[15,15,15,15,15,15,15,15,15,15],"total":null,"part":"팔"},{"name":"바이셉컬 머신","variant":"","w":30,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"},{"name":"바이셉컬 머신","variant":"","w":15,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"팔"}]},{"date":"2026-10-16","loc":"","entries":[{"name":"시티드로우","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"등"},{"name":"숄더프레스 머신","variant":"","w":40,"perside":false,"reps":[10],"total":null,"part":"어깨"},{"name":"숄더프레스 머신","variant":"","w":50,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"어깨"},{"name":"로드 체스트 머신","variant":"","w":40,"perside":true,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"체스트프레스","variant":"","w":60,"perside":false,"reps":[10,10,10,10,10],"total":null,"part":"가슴"},{"name":"리버스컬","variant":"","w":15,"perside":false,"reps":[15,15,15,15,15],"total":null,"part":"팔"},{"name":"리버스컬","variant":"","w":10,"perside":false,"reps":[15,15,15,15,15],"total":null,"part":"팔"}]}];
+const PARTS = ['가슴','등','어깨','팔','하체','복근','기타'];
+const PVAR = {'가슴':'--chest','등':'--back','어깨':'--shoulder','팔':'--arm','하체':'--leg','복근':'--core','기타':'--etc'};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pc = p => css(PVAR[p] || '--etc');
+const nsets = e => e.reps && e.reps.length ? e.reps.length : Math.max(1, Math.round((e.total||0)/10));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const WD = '일월화수목금토';
+
+const CANON = {
+  '벤치':'벤치프레스','벤치프레스':'벤치프레스','인클라인벤치':'인클라인 벤치프레스','인클라인벤치프레스':'인클라인 벤치프레스',
+  '렛풀':'랫풀다운','랫풀':'랫풀다운','랫풀다운':'랫풀다운','랫풀내로우':'랫풀다운 (내로우)','렛풀내로우':'랫풀다운 (내로우)','렛풀맥그립':'랫풀다운 (맥그립)','랫풀맥그립':'랫풀다운 (맥그립)',
+  '레터럴로우머신':'레터럴 로우 머신','레터럴로우로우':'레터럴 로우로우 머신','레터럴로우로우머신':'레터럴 로우로우 머신',
+  '체스트프레스':'체스트프레스','화명동체스트프레스':'체스트프레스 (화명)','체스트프레스화명':'체스트프레스 (화명)',
+  '로드체스트머신':'로드 체스트 머신','플레이트로드체스트프레스':'로드 체스트 머신','플레이트로드체스트머신':'로드 체스트 머신','로드체스트프레스':'로드 체스트 머신','디클라인머신':'디클라인 머신',
+  '오버헤드프레스':'오버헤드프레스','숄더프레스':'숄더프레스','덤벨숄더프레스':'숄더프레스','숄더프레스머신':'숄더프레스 머신',
+  '턱걸이':'턱걸이','팔굽혀펴기':'팔굽혀펴기','티바로우':'티바로우','티바로우세로그립':'티바로우',
+  '시티드로우':'시티드로우','디와이로우':'디와이로우','하이로우':'하이로우','롱퓰':'시티드로우','롱풀':'시티드로우',
+  '이지바':'이지바 컬','이지바컬':'이지바 컬','해머컬':'해머컬','바이셉컬머신':'바이셉컬 머신','리버스컬':'리버스컬','삼두':'삼두','추감기':'추감기',
+  '레그익스텐션':'레그익스텐션','윗몸일으키기':'윗몸일으키기'
+};
+const PART = {
+  '벤치프레스':'가슴','인클라인 벤치프레스':'가슴','체스트프레스':'가슴','체스트프레스 (화명)':'가슴','로드 체스트 머신':'가슴','플레이트로드 체스트프레스':'가슴','디클라인 머신':'가슴','팔굽혀펴기':'가슴',
+  '턱걸이':'등','랫풀다운':'등','랫풀다운 (내로우)':'등','랫풀다운 (맥그립)':'등','레터럴 로우 머신':'등','레터럴 로우로우 머신':'등','시티드로우':'등','티바로우':'등','티바로우 (세로그립)':'등','디와이로우':'등','하이로우':'등','롱풀':'등',
+  '오버헤드프레스':'어깨','숄더프레스':'어깨','숄더프레스 머신':'어깨',
+  '이지바 컬':'팔','해머컬':'팔','바이셉컬 머신':'팔','리버스컬':'팔','삼두':'팔','추감기':'팔',
+  '레그익스텐션':'하체','윗몸일으키기':'복근'
+};
+const SUBGROUPS = [
+  ['가슴 · 바벨 프레스', ['벤치프레스','인클라인 벤치프레스']],
+  ['가슴 · 머신 프레스', ['체스트프레스','체스트프레스 (화명)','로드 체스트 머신','디클라인 머신']],
+  ['가슴 · 맨몸', ['팔굽혀펴기']],
+  ['등 · 위에서 당기기', ['턱걸이','랫풀다운','랫풀다운 (내로우)','랫풀다운 (맥그립)']],
+  ['등 · 로우', ['티바로우','시티드로우','레터럴 로우 머신','레터럴 로우로우 머신','디와이로우','하이로우']],
+  ['어깨 · 프레스', ['오버헤드프레스','숄더프레스','숄더프레스 머신']],
+  ['팔 · 이두', ['이지바 컬','바이셉컬 머신','해머컬']],
+  ['팔 · 삼두', ['삼두']],
+  ['팔 · 전완', ['리버스컬','추감기']],
+  ['하체', ['레그익스텐션']],
+  ['복근', ['윗몸일으키기']],
+];
+const BODYWEIGHT = ['턱걸이','팔굽혀펴기','윗몸일으키기'];
+function partOf(name){
+  if (PART[name]) return PART[name];
+  if (/벤치|체스트|가슴|팔굽|딥스|플라이/.test(name)) return '가슴';
+  if (/로우|풀|턱걸이|데드/.test(name)) return '등';
+  if (/숄더|어깨|레이즈|델트|오버헤드/.test(name)) return '어깨';
+  if (/컬|삼두|트라이셉|푸시다운|이두/.test(name)) return '팔';
+  if (/스쿼트|레그|런지|카프/.test(name)) return '하체';
+  if (/윗몸|크런치|플랭크|복근/.test(name)) return '복근';
+  return '기타';
+}
+const RENAME = {'플레이트로드 체스트프레스':'로드 체스트 머신','롱풀':'시티드로우','티바로우 (세로그립)':'티바로우'};
+function normEntry(e){ if (RENAME[e.name]) { if (e.name === '티바로우 (세로그립)') e = {...e, variant:'세로그립'}; e = {...e, name:RENAME[e.name]}; } return {...e, part: e.part || partOf(e.name)}; }
+function canonName(raw){ const k = raw.replace(/\s+/g,''); return CANON[k] || raw.trim(); }
+function parseName(raw){
+  let s = raw.trim(), variant = '', note = '';
+  if (s.includes('들리지도 않음')) { note = '실패(들리지 않음)'; s = s.replace('들리지도 않음',''); }
+  if (s.includes('ㅡ동시')) { variant = '양손 동시'; s = s.replace('ㅡ동시',''); }
+  if (s.includes('ㅡ하나씩')) { variant = '한쪽씩'; s = s.replace('ㅡ하나씩',''); }
+  if (s.includes('ㅡ보조')) { variant = '보조'; s = s.replace('ㅡ보조',''); }
+  const perside = /씩|한쪽/.test(s) && !/한쪽만/.test(s);
+  let w = null;
+  const mp = s.match(/^(\d+(?:\.\d+)?)\s*kg?(.*)$/);
+  if (mp && /k/.test(s.slice(0, mp[1].length + 3))) { w = +mp[1]; s = mp[2]; }
+  if (s.includes('팔굽혀펴기')) {
+    if (/2칸|두칸/.test(s)) variant = '2칸';
+    else if (/1칸|1단/.test(s)) variant = '1칸';
+    if (/의자/.test(s)) variant = '의자';
+    if (/높이/.test(s)) variant = '높이';
+    s = s.replace(/책장|두칸|[12]칸|1단|의자|높이/g,' ');
+  }
+  if (w == null) { const m = s.match(/(\d+(?:\.\d+)?)/); if (m) w = +m[1]; }
+  let spaced = s.replace(/\d+(?:\.\d+)?\s*(kg|k)?/g,' ').replace(/씩|한쪽만|한쪽|\(.*?\)|중량/g,' ');
+  if (/한쪽만/.test(raw)) variant = '한쪽만';
+  if (/중량/.test(raw) && w != null) variant = '중량 +' + w + 'kg';
+  if (spaced.includes('세로그립')) { variant = '세로그립'; spaced = spaced.replace('세로그립',' '); }
+  if (spaced.includes('한손')) { variant = '한손'; spaced = spaced.replace('한손',' '); }
+  spaced = spaced.replace(/\s+/g,' ').trim();
+  const name = spaced.replace(/\s+/g,'');
+  const cname = CANON[name] || spaced;
+  if (BODYWEIGHT.includes(cname)) {
+    if (cname === '팔굽혀펴기' && w && /\d+\s*k/.test(raw)) variant = (variant + ' +' + w + 'kg').trim();
+    w = null;
+  }
+  return {name:cname, variant, w, perside, part:partOf(cname), note};
+}
+function parseSets(line){
+  const s = line.trim();
+  if (!s) return null;
+  let m = s.match(/^(\d+)\s*[*x×]\s*(\d+)$/i);
+  if (m) return Array(+m[2]).fill(+m[1]);
+  m = s.match(/^(\d+)\s*회$/);
+  if (m) return [+m[1]];
+  if (s.includes('ㅇ')) {
+    const parts = s.split('/'); const reps = Array((parts[0].match(/ㅇ/g)||[]).length).fill(10);
+    parts.slice(1).forEach(p => { const mm = p.match(/(\d+)/); if (mm) reps.push(+mm[1]); });
+    return reps;
+  }
+  const t = s.replace(/\(.*?\)/g,'');
+  if (/^[\d\/\s]+$/.test(t)) return t.split(/[\/\s]+/).filter(Boolean).map(Number);
+  return null;
+}
+function resolveMD(m, d){
+  const now = new Date(); let y = now.getFullYear();
+  const cand = new Date(y, m-1, d);
+  if (cand > now) y -= 1;
+  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function parseMemo(text){
+  const lines = text.split('\n'); let date = null, loc = '', cur = null; const entries = [], unread = [];
+  for (const raw of lines){
+    const st = raw.trim(); if (!st || /^ㅡ+$/.test(st)) continue;
+    const dm = st.match(/^(\d{1,2})\/(\d{1,2})$/);
+    if (dm && !entries.length && !date) { date = resolveMD(+dm[1], +dm[2]); continue; }
+    if (cur) {
+      const reps = parseSets(st);
+      if (reps) {
+        if (!cur.reps.length && !cur.total && reps.length === 1 && reps[0] >= 25 && /^\d+$/.test(st) && !/레그|윗몸/.test(cur.raw)) { cur.total = reps[0]; continue; }
+        cur.reps.push(...reps); continue;
+      }
+    }
+    const inline = st.match(/^턱걸이\s+(\d+)$/);
+    if (inline && +inline[1] >= 20) { cur = {raw:'턱걸이', reps:[], total:+inline[1]}; entries.push(cur); continue; }
+    cur = {raw: st, reps:[], total:null}; entries.push(cur);
+  }
+  const out = [];
+  entries.forEach(e => {
+    if (!e.reps.length && !e.total) {
+      if (e.raw.includes('들리지도')) { out.push({...parseName(e.raw), reps:[0], total:null}); return; }
+      if (!out.length && !loc && e.raw.length <= 6) { loc = e.raw; return; }
+      unread.push(e.raw); return;
+    }
+    const p = parseName(e.raw);
+    if (/^팔굽혀펴기\s*12$/.test(e.raw.trim())) e.reps = e.reps.map(r => r === 10 ? 12 : r);
+    out.push({...p, reps:e.reps, total:e.total});
+  });
+  return {date, loc, entries:out, unread};
+}
+
+
+
+/* ================= data ================= */
+let NEW = [], ALL = [];
+function rebuild(){
+  ALL = BASE.map(s => ({...s})).concat(NEW.map(s => ({...s, isNew:true})));
+  ALL.sort((a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.isNew?1:0)-(b.isNew?1:0));
+}
+function iso(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+const todayISO = () => iso(new Date());
+function dLabel(date, withYear){ const d = new Date(date + 'T00:00:00'); return `${withYear ? (d.getFullYear()%100)+'.' : ''}${d.getMonth()+1}.${d.getDate()} (${WD[d.getDay()]})`; }
+function fmtSet(e){
+  const w = e.w == null ? (e.variant && e.variant.includes('kg') ? '' : '맨몸') : e.w + 'kg' + (e.perside ? '씩' : '');
+  let r;
+  if (!e.reps || !e.reps.length) r = '총 ' + e.total + '회';
+  else if (e.reps.length === 1 && e.reps[0] === 0) r = '실패';
+  else if (e.reps.length > 1 && e.reps.every(x => x === e.reps[0])) r = e.reps[0] + '×' + e.reps.length;
+  else if (e.reps.length === 1) r = e.reps[0] + '회';
+  else r = e.reps.join('/');
+  return (w ? w + ' ' : '') + r;
+}
+function groupEntries(entries){
+  const groups = []; entries.forEach(e => { const k = e.name + '|' + (e.variant||''); const g = groups[groups.length-1];
+    if (g && g.k === k) g.list.push(e); else groups.push({k, name:e.name, variant:e.variant, part:e.part, list:[e]}); });
+  return groups;
+}
+function detailHTML(s, opts = {}){
+  const sets = s.entries.reduce((a,e) => a + nsets(e), 0);
+  return `<div class="detail">${opts.head === false ? '' : `<h3>${dLabel(s.date, true)}${s.undated ? ' · 날짜 없음' : ''}${s.loc ? ` <span class="muted small">${esc(s.loc)}</span>` : ''}${s.isNew ? '<span class="badge">새 기록</span>' : ''}<span class="muted small num" style="margin-left:auto">${sets}세트</span></h3>`}
+    ${groupEntries(s.entries).map(g => `<div class="ex" style="--c:${pc(g.part)}"><b>${esc(g.name)}${g.variant ? `<small>${esc(g.variant)}</small>` : ''}</b><span>${g.list.map(fmtSet).join(' → ')}${g.list.some(e => e.note) ? `<br>${esc(g.list.map(e => e.note).filter(Boolean).join(', '))}` : ''}</span></div>`).join('')}
+    ${s.isNew && canWrite && opts.edit !== false ? `<div class="rowbtns" style="margin-top:6px"><span></span><button class="linkbtn" type="button" data-goto="${s.date}">오늘 탭에서 고치기 ›</button></div>` : ''}</div>`;
+}
+
+/* ================= store ================= */
+let db = null, canWrite = false, storeState = 'loading';
+
+/* ================= today ================= */
+let selDate = todayISO();
+let cur = null;               // working copy of the selected date's new-record doc
+let pendingCards = {};        // date -> [{name, variant, part}] picked but no sets yet
+let activeKey = null, selChip = null, ctl = {}, confirmWipe = false;
+let saving = false, lastSaved = null, saveErr = false;
+const keyOf = e => e.name + '|' + (e.variant||'');
+
+function loadCur(){
+  const s = NEW.find(x => x.date === selDate && x.id.startsWith('d-')) || NEW.find(x => x.date === selDate);
+  cur = s ? {id:s.id, date:s.date, loc:s.loc||'', entries:s.entries.map(e => ({...e, reps:[...(e.reps||[])]})), exists:true}
+          : {id:'d-' + selDate, date:selDate, loc:'', entries:[], exists:false};
+}
+function cardsOf(){
+  const order = [], map = {};
+  cur.entries.forEach((e, i) => { const k = keyOf(e); if (!map[k]) { map[k] = {key:k, name:e.name, variant:e.variant||'', part:e.part, idx:[]}; order.push(k); } map[k].idx.push(i); });
+  (pendingCards[selDate] || []).forEach(p => { const k = keyOf(p); if (!map[k]) { map[k] = {key:k, name:p.name, variant:p.variant||'', part:p.part, idx:[]}; order.push(k); } });
+  return order.map(k => map[k]);
+}
+function lastOf(name){
+  for (let i = ALL.length - 1; i >= 0; i--) {
+    const s = ALL[i]; if (s.date >= selDate) continue;
+    const es = s.entries.filter(e => e.name === name && e.reps && e.reps.length && !(e.reps.length === 1 && e.reps[0] === 0));
+    if (es.length) { const best = es.reduce((a,b) => b.reps.length > a.reps.length ? b : a); return {e:best, date:s.date}; }
+  }
+  return null;
+}
+const stepOf = w => (w || 0) >= 20 ? 2.5 : 1;
+function initCtl(card){
+  if (ctl[card.key]) return;
+  const mine = card.idx.length ? cur.entries[card.idx[card.idx.length-1]] : null;
+  const src = mine || (lastOf(card.name) || {}).e;
+  const bw = BODYWEIGHT.includes(card.name);
+  ctl[card.key] = {w: bw ? null : (src && src.w != null ? src.w : 20), perside: src ? !!src.perside : false, reps: src && src.reps && src.reps.length ? src.reps[src.reps.length-1] || 10 : 10};
+}
+/* local buffer: every change is kept on the phone first, then sent to the server */
+const LS_KEY = 'swl-pending-v1';
+let PENDING = (() => { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch { return {}; } })();
+function pendSave(){ try { localStorage.setItem(LS_KEY, JSON.stringify(PENDING)); } catch {} }
+let retryMs = 0, retryTimer = null, offline = false;
+function persist(){
+  const prev = PENDING[cur.id];
+  PENDING[cur.id] = {date:cur.date, loc:cur.loc, entries:cur.entries.map(e => ({...e, reps:[...(e.reps||[])]})), del:!cur.entries.length, updatedAt:Math.max(Date.now(), prev ? prev.updatedAt + 1 : 0)};
+  pendSave(); drawStatus(); retryMs = 0; flush();
+}
+async function flush(){
+  if (saving || !db) return;
+  saving = true; let failed = false;
+  while (true) {
+    const id = Object.keys(PENDING)[0]; if (!id) break;
+    const b = PENDING[id];
+    try {
+      const ref = db.collection('sessions').doc(id);
+      if (b.del) await ref.delete();
+      else await ref.set({date:b.date, loc:b.loc, entries:b.entries, updatedAt:b.updatedAt});
+      if (PENDING[id] && PENDING[id].updatedAt === b.updatedAt) { delete PENDING[id]; pendSave(); }
+      lastSaved = new Date(); saveErr = false; offline = false; retryMs = 0;
+    } catch (err) {
+      failed = true;
+      if (err && err.code === 'quota_exceeded') saveErr = '저장 공간이 가득 찼어요. 폰에는 보관 중이에요.';
+      else { offline = true; saveErr = false; }
+      break;
+    }
+  }
+  saving = false; drawStatus();
+  if (failed) { retryMs = Math.min(60000, retryMs ? retryMs * 2 : 3000); clearTimeout(retryTimer); retryTimer = setTimeout(flush, retryMs); }
+}
+window.addEventListener('online', () => { retryMs = 0; flush(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });
+function overlayPending(list){
+  const out = list.filter(s => !PENDING[s.id]);
+  Object.entries(PENDING).forEach(([id, b]) => { if (!b.del && b.entries.length) out.push({id, date:b.date, loc:b.loc||'', entries:b.entries.map(normEntry)}); });
+  return out;
+}
+function drawStatus(){
+  const el = $('tStatus'); if (!el) return;
+  const n = Object.keys(PENDING).length;
+  el.classList.toggle('err', !!saveErr || offline);
+  const hm = d => `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  el.textContent = saveErr ? saveErr
+    : offline && n ? `연결이 안 돼서 폰에 임시 보관 중이에요. 연결되면 자동으로 올라가요.`
+    : n ? '저장 중…'
+    : lastSaved ? `서버에 저장됨 · ${hm(lastSaved)}` : (cur && cur.entries.length ? '서버에 저장된 기록' : '');
+}
+function logSet(key){
+  const card = cardsOf().find(c => c.key === key); if (!card) return;
+  const c = ctl[key]; const reps = Math.max(1, Math.round(+c.reps || 0)); const w = c.w == null || c.w === '' ? null : +c.w;
+  const lastIdx = card.idx[card.idx.length-1];
+  const last = lastIdx != null ? cur.entries[lastIdx] : null;
+  if (last && lastIdx === cur.entries.length - 1 && (last.w ?? null) === w && !!last.perside === !!c.perside) last.reps.push(reps);
+  else cur.entries.push({name:card.name, variant:card.variant, w, perside:!!c.perside, part:card.part, reps:[reps], total:null, note:''});
+  pendingCards[selDate] = (pendingCards[selDate] || []).filter(p => keyOf(p) !== key);
+  selChip = null; persist(); drawToday(); refreshOthers();
+}
+function removeSet(entryIdx, repIdx){
+  const e = cur.entries[entryIdx]; if (!e) return;
+  e.reps.splice(repIdx, 1);
+  if (!e.reps.length && !e.total) {
+    const k = keyOf(e); cur.entries.splice(entryIdx, 1);
+    if (!cur.entries.some(x => keyOf(x) === k)) { (pendingCards[selDate] = pendingCards[selDate] || []).push({name:e.name, variant:e.variant, part:e.part}); }
+  }
+  selChip = null; persist(); drawToday(); refreshOthers();
+}
+function addExercise(name, variant = ''){
+  const card = {name, variant, part:partOf(name)}; const k = keyOf(card);
+  if (!cardsOf().some(c => c.key === k)) (pendingCards[selDate] = pendingCards[selDate] || []).push(card);
+  activeKey = k; closeSheet(); drawToday();
+  requestAnimationFrame(() => { const el = document.querySelector(`.xcard[data-key="${CSS.escape(k)}"]`); el && el.scrollIntoView({block:'center', behavior:'smooth'}); });
+}
+function drawToday(){
+  const v = $('v-today');
+  const isToday = selDate === todayISO();
+  const head = `<div class="top"><div><h1>${isToday ? '오늘' : dLabel(selDate, true)}</h1><div class="sub">${isToday ? dLabel(selDate, true) : '지난 날짜 기록 중'}</div></div>
+    <div class="topr"><button class="themebtn" type="button"></button><label class="datebtn"><span>날짜 바꾸기</span><input type="date" id="tDate" value="${selDate}" max="${todayISO()}" aria-label="날짜 바꾸기"></label></div></div>`;
+  if (storeState !== 'ready' || !canWrite) {
+    const msg = storeState === 'loading' ? '기록 저장 기능을 불러오는 중이에요.' : storeState === 'off' ? '이 화면에서는 기록을 저장할 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.' : '기록 추가는 페이지 주인만 할 수 있어요.';
+    v.innerHTML = head + `<div class="card empty-today"><b>${msg}</b>일지와 분석 탭은 그대로 볼 수 있어요.</div>`;
+    bindTodayHead(); return;
+  }
+  const base = BASE.filter(s => s.date === selDate);
+  const cards = cardsOf();
+  if (!activeKey && cards.length) activeKey = cards[cards.length-1].key;
+  cards.forEach(initCtl);
+  const cardHTML = cards.map(card => {
+    const c = ctl[card.key]; const n = card.idx.reduce((a,i) => a + cur.entries[i].reps.length, 0);
+    const active = card.key === activeKey; const bw = BODYWEIGHT.includes(card.name);
+    const chips = []; let sn = 0;
+    card.idx.forEach(i => { const e = cur.entries[i]; e.reps.forEach((r, j) => { sn++; const id = i + ':' + j;
+      chips.push(`<button class="chip${selChip === id ? ' sel' : ''}" type="button" data-chip="${id}" aria-label="${sn}세트 ${e.w == null ? '맨몸' : e.w + 'kg'} ${r}회${selChip === id ? ', 한 번 더 누르면 삭제' : ''}"><i>${sn}</i>${selChip === id ? '삭제' : (e.w == null ? '' : e.w + (e.perside ? '씩' : '') + '×')}${selChip === id ? '' : r}</button>`); }); });
+    const last = lastOf(card.name);
+    const lastW = card.idx.length ? cur.entries[card.idx[card.idx.length-1]] : null;
+    const summary = n ? `${n}세트${lastW && lastW.w != null ? ' · ' + lastW.w + 'kg' : ''}` : '시작 전';
+    return `<div class="xcard${active ? ' active' : ''}" data-key="${esc(card.key)}" style="--c:${pc(card.part)}">
+      <button class="xhead" type="button" data-act="${esc(card.key)}" aria-expanded="${active}"><span class="dot"></span><span class="nm">${esc(card.name)}${card.variant ? `<small>${esc(card.variant)}</small>` : ''}</span><span class="cnt">${summary}</span></button>
+      <div class="sets">${chips.join('')}</div>
+      ${active ? `<div class="ctl">
+        ${selChip ? '<p class="hint">빨간 세트를 한 번 더 누르면 지워져요.</p>' : ''}
+        ${bw ? '' : `<div class="ctl-row"><div class="lab"><span>무게 (kg)</span><label class="toggle"><input type="checkbox" data-side="${esc(card.key)}" ${c.perside ? 'checked' : ''}>한쪽(씩)</label></div>
+          <div class="stepper"><button type="button" data-step="w" data-d="-1" aria-label="무게 줄이기">−</button><input type="number" inputmode="decimal" step="0.5" min="0" data-in="w" value="${c.w ?? ''}" aria-label="무게"><button type="button" data-step="w" data-d="1" aria-label="무게 늘리기">+</button></div></div>`}
+        <div class="ctl-row"><div class="lab"><span>횟수</span></div>
+          <div class="stepper"><button type="button" data-step="reps" data-d="-1" aria-label="횟수 줄이기">−</button><input type="number" inputmode="numeric" min="1" data-in="reps" value="${c.reps}" aria-label="횟수"><button type="button" data-step="reps" data-d="1" aria-label="횟수 늘리기">+</button></div></div>
+        <button class="logbtn" type="button" data-log="${esc(card.key)}">${n + 1}세트 완료</button>
+        <div class="rowbtns"><p class="hint">${last ? `지난번 ${dLabel(last.date)}: ${fmtSet(last.e)}` : '처음 하는 운동이에요.'}</p>
+          ${n ? '' : `<button class="linkbtn danger" type="button" data-dropcard="${esc(card.key)}">운동 빼기</button>`}</div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+  v.innerHTML = head + `
+    ${base.length ? `<div class="oldnote">이 날은 메모장에서 옮긴 기록이 있어요. 여기서 추가하는 세트는 별도 기록으로 저장돼요.</div>` : ''}
+    ${cards.length ? cardHTML : `<div class="card empty-today"><b>${isToday ? '오늘 첫 운동을 골라 보세요' : '이 날 새로 넣은 기록이 없어요'}</b>운동을 고르면 지난번 무게가 채워져요.</div>`}
+    <button class="addbtn" type="button" id="tAdd">+ 운동 추가</button>
+    <p class="status" id="tStatus"></p>
+    <div class="rowbtns">
+      <button class="linkbtn" type="button" id="tMemo">메모로 한 번에 입력</button>
+      <button class="linkbtn" type="button" id="tLocBtn">${cur.loc ? '장소: ' + esc(cur.loc) : '장소 적기'}</button>
+    </div>
+    <input class="locinput" id="tLoc" placeholder="평소 헬스장이면 비워 두세요 (예: 집, 지원탕)" value="${esc(cur.loc)}" ${cur.loc ? '' : 'hidden'} aria-label="장소">
+    ${cur.entries.length ? `<div class="rowbtns"><span></span>${confirmWipe ? `<span><button class="linkbtn" type="button" id="tWipeNo">취소</button> <button class="linkbtn danger" type="button" id="tWipeYes">정말 이 날 기록 전부 삭제</button></span>` : `<button class="linkbtn danger" type="button" id="tWipe">이 날 기록 삭제</button>`}</div>` : ''}`;
+  bindTodayHead(); drawStatus();
+}
+function bindTodayHead(){
+  paintThemeBtns();
+  const d = $('tDate'); if (d) d.onchange = () => { if (!d.value) return; setDate(d.value); };
+}
+function setDate(date){ selDate = date; activeKey = null; selChip = null; ctl = {}; confirmWipe = false; lastSaved = null; saveErr = false; loadCur(); drawToday(); }
+$('v-today').addEventListener('click', e => {
+  const t = e.target.closest('button,[data-act]'); if (!t) return;
+  if (t.dataset.act !== undefined) { activeKey = activeKey === t.dataset.act ? null : t.dataset.act; selChip = null; drawToday(); return; }
+  if (t.dataset.chip) { if (selChip === t.dataset.chip) { const [i,j] = t.dataset.chip.split(':').map(Number); removeSet(i, j); } else { selChip = t.dataset.chip; const k = keyOf(cur.entries[+t.dataset.chip.split(':')[0]]); activeKey = k; drawToday(); } return; }
+  if (t.dataset.step) { const c = ctl[activeKey]; const f = t.dataset.step; const dlt = +t.dataset.d;
+    if (f === 'w') c.w = Math.max(0, Math.round(((+c.w || 0) + dlt * stepOf(+c.w + (dlt < 0 ? -0.01 : 0))) * 10) / 10);
+    else c.reps = Math.max(1, (+c.reps || 0) + dlt);
+    const inp = document.querySelector(`.xcard.active [data-in="${f}"]`); if (inp) inp.value = c[f]; return; }
+  if (t.dataset.log) { logSet(t.dataset.log); return; }
+  if (t.dataset.dropcard) { pendingCards[selDate] = (pendingCards[selDate] || []).filter(p => keyOf(p) !== t.dataset.dropcard); activeKey = null; drawToday(); return; }
+  if (t.id === 'tAdd') { openPicker(); return; }
+  if (t.id === 'tMemo') { openMemo(); return; }
+  if (t.id === 'tLocBtn') { const l = $('tLoc'); l.hidden = false; l.focus(); return; }
+  if (t.id === 'tWipe') { confirmWipe = true; drawToday(); return; }
+  if (t.id === 'tWipeNo') { confirmWipe = false; drawToday(); return; }
+  if (t.id === 'tWipeYes') { cur.entries = []; confirmWipe = false; activeKey = null; persist(); drawToday(); refreshOthers(); return; }
+});
+$('v-today').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.in && ctl[activeKey]) { ctl[activeKey][t.dataset.in] = t.value === '' ? (t.dataset.in === 'w' ? null : '') : +t.value; }
+  if (t.dataset.side && ctl[t.dataset.side]) ctl[t.dataset.side].perside = t.checked;
+});
+$('v-today').addEventListener('change', e => {
+  if (e.target.id === 'tLoc') { cur.loc = e.target.value.trim(); if (cur.entries.length) persist(); $('tLocBtn').textContent = cur.loc ? '장소: ' + cur.loc : '장소 적기'; }
+});
+
+/* ================= sheets ================= */
+let sheetType = null;
+function closeSheet(){ sheetType = null; $('sheetRoot').innerHTML = ''; document.body.style.overflow = ''; }
+function sheetShell(title, head, body){
+  $('sheetRoot').innerHTML = `<div class="backdrop" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${title}"><div class="sheet-in">
+    <div class="sheet-head"><div class="grip"></div><div class="t"><h2>${title}</h2><button class="linkbtn" type="button" data-close="1">닫기</button></div>${head}</div>
+    <div class="sheet-body" id="sheetBody">${body}</div></div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+$('sheetRoot').addEventListener('click', e => {
+  const t = e.target.closest('[data-close],[data-pick],#memoGo'); if (!t) return;
+  if (t.dataset.close) { closeSheet(); return; }
+  if (t.dataset.pick !== undefined) { addExercise(t.dataset.pick, t.dataset.variant || ''); return; }
+  if (t.id === 'memoGo') runMemo();
+});
+function exerciseCounts(){ const cnt = {}; ALL.forEach(s => s.entries.forEach(e => cnt[e.name] = (cnt[e.name]||0) + 1)); return cnt; }
+function recentNames(){
+  const out = []; for (let i = ALL.length - 1; i >= 0 && out.length < 6; i--) ALL[i].entries.forEach(e => { if (!out.includes(e.name) && out.length < 6) out.push(e.name); });
+  return out;
+}
+function pickerBody(q){
+  const cnt = exerciseCounts(); const names = Object.keys(cnt);
+  const row = n => `<button class="pick" type="button" data-pick="${esc(n)}" style="--c:${pc(partOf(n))}"><span class="dot"></span><span>${esc(n)}</span><span>${partOf(n)}</span></button>`;
+  if (q) {
+    const ql = q.replace(/\s+/g,'').toLowerCase();
+    const hits = names.filter(n => n.replace(/\s+/g,'').toLowerCase().includes(ql)).sort((a,b) => cnt[b]-cnt[a]);
+    const canon = canonName(q);
+    const exact = names.includes(canon);
+    return (hits.length ? hits.map(row).join('') : '<p class="hint" style="margin-top:12px">일치하는 운동이 없어요.</p>')
+      + (exact ? '' : `<button class="pick" type="button" data-pick="${esc(canon)}" style="--c:var(--accent)"><span class="dot"></span><span>'${esc(canon)}' 새 운동으로 추가</span><span>${partOf(canon)}</span></button>`);
+  }
+  const used = new Set(); let html = `<div class="grp">최근 한 운동</div>` + recentNames().map(row).join('');
+  SUBGROUPS.forEach(([label, list]) => { const ns = list.filter(n => cnt[n]); ns.forEach(n => used.add(n)); if (ns.length) html += `<div class="grp">${label}</div>` + ns.map(row).join(''); });
+  const rest = names.filter(n => !used.has(n)).sort((a,b) => PARTS.indexOf(partOf(a)) - PARTS.indexOf(partOf(b)) || cnt[b]-cnt[a]);
+  if (rest.length) html += `<div class="grp">그 외</div>` + rest.map(row).join('');
+  return html;
+}
+function openPicker(){
+  sheetType = 'pick';
+  sheetShell('운동 추가', `<input type="search" class="search" id="pickQ" placeholder="찾기 또는 새 운동 이름" aria-label="운동 찾기">`, pickerBody(''));
+  $('pickQ').addEventListener('input', e => { $('sheetBody').innerHTML = pickerBody(e.target.value.trim()); });
+}
+function openMemo(){
+  sheetType = 'memo';
+  sheetShell('메모로 한 번에 입력', '', `<div class="view" style="padding-top:10px">
+    <textarea id="memoT" placeholder="벤치 60&#10;10/10/10/10/10&#10;&#10;티바로우 40&#10;ㅇㅇㅇㅇㅇ&#10;&#10;턱걸이&#10;7/7/7/7/7"></textarea>
+    <p class="hint">지금 메모장처럼 쓰면 돼요. 'ㅇ'은 10회, 12*9는 12회×9세트, 숫자 하나(25 이상)는 총 횟수예요. 첫 줄에 10/18처럼 날짜를 쓰면 그 날짜로 들어가요.</p>
+    <p class="status err" id="memoMsg"></p>
+    <button class="primary" type="button" id="memoGo">이 날 기록에 넣기</button></div>`);
+}
+function runMemo(){
+  const r = parseMemo($('memoT').value);
+  if (!r.entries.length) { $('memoMsg').textContent = '읽을 수 있는 운동이 없어요. 운동 이름 다음 줄에 10/10/10처럼 횟수를 적어 주세요.'; return; }
+  if (r.date && r.date !== selDate) setDate(r.date);
+  if (r.loc && !cur.loc) cur.loc = r.loc;
+  r.entries.forEach(e => cur.entries.push({...e, reps:[...(e.reps||[])]}));
+  persist(); closeSheet(); activeKey = null; drawToday(); refreshOthers();
+  if (r.unread.length) { const s = $('tStatus'); if (s) { s.classList.add('err'); s.textContent = `횟수가 없어 건너뛴 줄: ${r.unread.join(', ')}`; } }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetType) closeSheet(); });
+
+/* ================= journal ================= */
+let jMode = 'cal', calMonth = null, calSel = null, listQ = '';
+function byDate(){ const m = {}; ALL.forEach(s => { if (s.undated) return; (m[s.date] = m[s.date] || []).push(s); }); return m; }
+function drawJournal(){
+  const days = new Set(ALL.map(s => s.date + (s.undated ? 'u' : ''))).size;
+  $('jsub').textContent = `운동한 날 ${days}일`;
+  if (jMode === 'cal') drawCal(); else drawList();
+}
+function drawCal(){
+  const m = byDate();
+  if (!calMonth) { const last = ALL[ALL.length-1].date; calMonth = last.slice(0,7); calSel = last; }
+  const [y, mo] = calMonth.split('-').map(Number);
+  $('calTitle').textContent = `${y}년 ${mo}월`;
+  const first = new Date(y, mo-1, 1), nd = new Date(y, mo, 0).getDate(), today = todayISO();
+  let html = [...WD].map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = 0; i < first.getDay(); i++) html += '<div class="day out" aria-hidden="true"></div>';
+  let cnt = 0, sets = 0;
+  for (let d = 1; d <= nd; d++) {
+    const ds = `${calMonth}-${String(d).padStart(2,'0')}`; const ss = m[ds] || [];
+    const parts = [...new Set(ss.flatMap(s => s.entries.map(e => e.part)))].sort((a,b) => PARTS.indexOf(a)-PARTS.indexOf(b)).slice(0,3);
+    if (ss.length) { cnt++; sets += ss.reduce((a,s) => a + s.entries.reduce((b,e) => b + nsets(e), 0), 0); }
+    html += `<button class="day${ss.length ? ' has' : ''}${ds === calSel ? ' sel' : ''}${ds === today ? ' today' : ''}" type="button" data-day="${ds}" aria-label="${mo}월 ${d}일${ss.length ? ', 기록 있음' : ''}"><span>${d}</span><span class="dd">${parts.map(p => `<i style="background:${pc(p)}"></i>`).join('')}</span></button>`;
+  }
+  $('calGrid').innerHTML = html;
+  $('monthSum').textContent = cnt ? `이 달 ${cnt}일 운동 · ${sets}세트` : '이 달은 기록이 없어요.';
+  const sel = calSel && m[calSel];
+  $('calDetail').innerHTML = sel ? sel.map(s => `<div class="card">${detailHTML(s)}</div>`).join('')
+    : calSel ? `<div class="card"><div class="detail"><h3>${dLabel(calSel, true)}</h3><p class="hint">이 날은 기록이 없어요.</p>${canWrite && calSel <= todayISO() ? `<div class="rowbtns"><span></span><button class="linkbtn" type="button" data-goto="${calSel}">이 날 기록하기 ›</button></div>` : ''}</div></div>` : '';
+}
+$('calGrid').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; calSel = b.dataset.day; drawCal(); });
+$('calPrev').addEventListener('click', () => { const [y,m] = calMonth.split('-').map(Number); const d = new Date(y, m-2, 1); calMonth = iso(d).slice(0,7); drawCal(); });
+$('calNext').addEventListener('click', () => { const [y,m] = calMonth.split('-').map(Number); const d = new Date(y, m, 1); calMonth = iso(d).slice(0,7); drawCal(); });
+function drawList(){
+  const q = listQ.replace(/\s+/g,'').toLowerCase();
+  const list = ALL.slice().reverse().filter(s => !q || s.entries.some(e => e.name.replace(/\s+/g,'').toLowerCase().includes(q)));
+  if (!list.length) { $('listBody').innerHTML = '<p class="hint" style="text-align:center;padding:20px">조건에 맞는 기록이 없어요.</p>'; return; }
+  let html = '', lastM = '';
+  list.forEach(s => {
+    const m = s.date.slice(0,7); if (m !== lastM) { lastM = m; html += `<div class="mhead">${+m.slice(0,4)}년 ${+m.slice(5)}월</div>`; }
+    const d = new Date(s.date + 'T00:00:00');
+    const parts = [...new Set(s.entries.map(e => e.part))].sort((a,b) => PARTS.indexOf(a)-PARTS.indexOf(b));
+    const names = [...new Set(s.entries.map(e => e.name))];
+    const sets = s.entries.reduce((a,e) => a + nsets(e), 0);
+    html += `<details class="lrow"${q ? ' open' : ''}><summary><span class="ldate">${s.undated ? '날짜 없음' : `${d.getMonth()+1}.${d.getDate()}`}<small>${s.undated ? '8월' : WD[d.getDay()] + '요일'}${s.isNew ? ' · 새' : ''}</small></span>
+      <span class="lnames"><span class="dd">${parts.map(p => `<i style="background:${pc(p)}"></i>`).join('')}</span>${esc(names.join(' · '))}</span><span class="lsets">${sets}세트</span></summary>${detailHTML(s, {head:false})}</details>`;
+  });
+  $('listBody').innerHTML = html;
+}
+$('listQ').addEventListener('input', e => { listQ = e.target.value.trim(); drawList(); });
+function setMode(mode){ jMode = mode; $('segCal').setAttribute('aria-pressed', mode === 'cal'); $('segList').setAttribute('aria-pressed', mode === 'list'); $('calView').hidden = mode !== 'cal'; $('listView').hidden = mode !== 'list'; drawJournal(); }
+$('segCal').addEventListener('click', () => setMode('cal'));
+$('segList').addEventListener('click', () => setMode('list'));
+document.addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (!b) return; setDate(b.dataset.goto); showTab('today'); });
+
+/* ================= analysis ================= */
+let partSets = {}, monthPart = {}, months = [], totalSets = 0;
+function computeParts(){
+  partSets = {}; monthPart = {};
+  ALL.forEach(s => { const m = s.date.slice(0,7); monthPart[m] = monthPart[m] || {};
+    s.entries.forEach(e => { partSets[e.part] = (partSets[e.part]||0) + nsets(e); monthPart[m][e.part] = (monthPart[m][e.part]||0) + nsets(e); }); });
+  totalSets = Object.values(partSets).reduce((a,b) => a+b, 0);
+  months = Object.keys(monthPart).sort();
+}
+const activeParts = () => PARTS.filter(p => partSets[p]);
+const mLabel = m => m.slice(2,4) + '.' + (+m.slice(5));
+function drawStatsTab(){
+  computeParts();
+  const dated = [...new Set(ALL.filter(s => !s.undated).map(s => s.date))].sort().map(d => new Date(d + 'T00:00:00'));
+  let gap = 0; for (let i = 1; i < dated.length; i++) gap = Math.max(gap, (dated[i]-dated[i-1])/864e5);
+  const weeks = Math.max(1, (dated[dated.length-1]-dated[0])/864e5/7);
+  const days = new Set(ALL.map(s => s.date + (s.undated ? 'u' : ''))).size;
+  $('ssub').textContent = `2025.10.12 — ${ALL[ALL.length-1].date.replace(/-/g,'.')}`;
+  $('stats').innerHTML = [[days+'일','운동한 날'],[totalSets.toLocaleString(),'총 세트'],[(days/weeks).toFixed(1)+'회','주 평균'],[Math.round(gap)+'일','최장 공백']].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('partbar').innerHTML = activeParts().map(p => { const v = partSets[p]/totalSets*100; return `<div style="width:${v}%;background:${pc(p)}">${v >= 8 ? p + ' ' + Math.round(v) + '%' : ''}</div>`; }).join('');
+  $('partlegend').innerHTML = activeParts().map(p => `<span><i style="background:${pc(p)}"></i>${p} <span class="num">${partSets[p]}</span></span>`).join('');
+  drawCharts();
+}
+const LIFTS = ['벤치프레스','체스트프레스','레터럴 로우 머신','티바로우','랫풀다운','오버헤드프레스'];
+let monthChart, liftChart, curLift = LIFTS[0];
+function liftSeries(name){
+  const best = {}, top = {};
+  ALL.forEach(s => { const m = s.date.slice(0,7); s.entries.forEach(e => {
+    const match = name === '랫풀다운' ? e.name.startsWith('랫풀다운') : e.name === name;
+    if (!match || e.w == null || !e.reps || !e.reps.length) return;
+    e.reps.forEach(r => { if (r > 0 && r <= 12) { best[m] = Math.max(best[m]||0, e.w*(1+r/30)); top[m] = Math.max(top[m]||0, e.w); } });
+  }); });
+  return {best: months.map(m => best[m] ? Math.round(best[m]*10)/10 : null), top: months.map(m => top[m] || null)};
+}
+function drawCharts(){
+  if (!window.Chart || $('v-stats').hidden) return;
+  Chart.defaults.color = css('--muted'); Chart.defaults.borderColor = css('--line'); Chart.defaults.font.family = css('--f-body');
+  monthChart && monthChart.destroy();
+  monthChart = new Chart($('monthChart'), {type:'bar',
+    data:{labels:months.map(mLabel), datasets:activeParts().map(p => ({label:p, data:months.map(m => monthPart[m][p]||0), backgroundColor:pc(p), borderWidth:0, borderRadius:2}))},
+    options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{stacked:true, grid:{display:false}}, y:{stacked:true, title:{display:true, text:'세트'}}}}});
+  drawLift();
+}
+function drawLift(){
+  if (!window.Chart || $('v-stats').hidden) return;
+  const s = liftSeries(curLift);
+  liftChart && liftChart.destroy();
+  liftChart = new Chart($('liftChart'), {type:'line',
+    data:{labels:months.map(mLabel), datasets:[
+      {label:'추정 1RM', data:s.best, borderColor:css('--accent'), backgroundColor:css('--accent'), spanGaps:true, tension:.25, pointRadius:3.5},
+      {label:'최고 사용 무게', data:s.top, borderColor:css('--muted'), backgroundColor:css('--muted'), borderDash:[4,4], spanGaps:true, pointRadius:2.5}]},
+    options:{maintainAspectRatio:false, plugins:{legend:{position:'bottom', labels:{boxWidth:10}}},
+      scales:{y:{title:{display:true, text:curLift === '오버헤드프레스' ? 'kg (한쪽)' : 'kg'}}, x:{grid:{display:false}}}}});
+}
+$('liftChips').innerHTML = LIFTS.map(n => `<button class="pill" type="button" aria-pressed="${n===curLift}" data-l="${n}">${n}</button>`).join('');
+$('liftChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; curLift = b.dataset.l;
+  $('liftChips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawLift(); });
+const PRS = [
+  ['벤치프레스','80kg×3','60kg 10×5'],['인클라인 벤치','60kg 5×5','40kg 10×5'],['체스트프레스','80kg×2','60kg 10×5'],
+  ['로드 체스트 머신','50kg씩 5×5','40kg씩 10×5'],['티바로우','60kg 5×3','40kg 10×5'],['레터럴 로우 머신','80kg씩 10×3','60kg 10×5'],
+  ['랫풀다운 (내로우)','80kg×3','50kg 10×5'],['턱걸이','+10kg 5×5','맨몸 25~35회'],['오버헤드프레스','15kg씩 10×5','10kg씩 10×5'],
+  ['숄더프레스 머신','50kg 10×5','50kg 10×5'],['이지바 컬','26kg 12×5','20kg 15×5']];
+$('prTable').innerHTML = PRS.map(r => `<tr><td>${r[0]}</td><td class="r num">${r[1]}</td><td class="r num">${r[2]}</td></tr>`).join('');
+
+/* ================= backup ================= */
+let downloads = null;
+function drawBackup(){
+  const off = !downloads;
+  $('dlCsv').disabled = off; $('dlTxt').disabled = off;
+  $('dlMsg').textContent = off ? '이 화면에서는 내려받기를 쓸 수 없어요. claude.ai에서 열어 주세요.' : '';
+}
+function csvCell(v){ const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
+function buildCsv(){
+  const rows = [['날짜','요일','장소','부위','운동','구분','무게(kg)','한쪽','세트','횟수','비고','출처']];
+  ALL.forEach(s => { const d = new Date(s.date + 'T00:00:00'); let n = {};
+    s.entries.forEach(e => { const k = keyOf(e);
+      const common = [s.undated ? '' : s.date, s.undated ? '' : WD[d.getDay()], s.loc || '', e.part, e.name, e.variant || '', e.w ?? '', e.perside ? 'Y' : ''];
+      const src = s.isNew ? '새 기록' : '메모장';
+      if (e.reps && e.reps.length) e.reps.forEach(r => { n[k] = (n[k]||0) + 1; rows.push([...common, n[k], r, [e.note, s.undated ? '날짜 없음(8월)' : ''].filter(Boolean).join(' '), src]); });
+      else rows.push([...common, '', e.total, '총 횟수만 기록', src]);
+    }); });
+  return '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+}
+function buildTxt(){
+  const out = ['쇠질 일지 백업 (' + todayISO() + ')', '표기: 무게 횟수×세트, 씩 = 한쪽 무게', ''];
+  ALL.forEach(s => { out.push((s.undated ? '날짜 없음 (8월)' : dLabel(s.date, true)) + (s.loc ? ' · ' + s.loc : '') + (s.isNew ? ' · 새 기록' : ''));
+    groupEntries(s.entries).forEach(g => out.push('  ' + g.name + (g.variant ? ' (' + g.variant + ')' : '') + ': ' + g.list.map(fmtSet).join(' → ')));
+    out.push(''); });
+  return out.join('\n');
+}
+async function doDownload(kind){
+  if (!downloads) return;
+  const msg = $('dlMsg'); msg.classList.remove('err'); msg.textContent = '파일을 만드는 중…';
+  try {
+    await downloads.save({filename: `쇠질일지_백업_${todayISO()}.${kind}`, data: kind === 'csv' ? buildCsv() : buildTxt()});
+    msg.textContent = '내려받았어요.';
+  } catch (err) {
+    msg.classList.add('err');
+    msg.textContent = err && err.code === 'declined' ? '내려받기를 취소했어요.' : err && err.code === 'rate_limited' ? '잠시 후 다시 눌러 주세요.' : '이 화면에서는 내려받을 수 없어요.';
+  }
+}
+$('dlCsv').addEventListener('click', () => doDownload('csv'));
+$('dlTxt').addEventListener('click', () => doDownload('txt'));
+drawBackup();
+
+/* ================= theme (this page only, remembered on this phone) ================= */
+const SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function isLight(){ const r = document.documentElement; return r.classList.contains('pt-light') || (!r.classList.contains('pt-dark') && r.dataset.theme !== 'dark'); }
+function paintThemeBtns(){ const l = isLight(); document.querySelectorAll('.themebtn').forEach(b => { b.innerHTML = l ? MOON : SUN; b.setAttribute('aria-label', l ? '어두운 화면으로' : '밝은 화면으로'); }); }
+function applyTheme(mode){ const r = document.documentElement; r.classList.toggle('pt-light', mode === 'light'); r.classList.toggle('pt-dark', mode === 'dark'); }
+try { const saved = localStorage.getItem('swl-theme'); if (saved === 'light' || saved === 'dark') applyTheme(saved); } catch {}
+document.addEventListener('click', e => { if (!e.target.closest('.themebtn')) return;
+  const next = isLight() ? 'dark' : 'light'; applyTheme(next); try { localStorage.setItem('swl-theme', next); } catch {}
+  redrawAll(); paintThemeBtns(); });
+
+
+/* ================= hypertrophy plan (independent of original log) ================= */
+const PLAN = [
+ {day:'월요일 · 가슴 A',desc:'대흉근 근비대 · 10세트',items:[['체스트프레스','70–75kg · 8–12회 × 3세트'],['로드 체스트 머신','한쪽 40–50kg · 8–12회 × 3세트'],['인클라인 벤치프레스','40–45kg · 8–12회 × 2세트'],['디클라인 머신 (선택)','한쪽 20–30kg · 10–15회 × 2세트']]},
+ {day:'화요일 · 등 A',desc:'수직·수평 당기기 · 11세트',items:[['턱걸이','맨몸 · 5–8회 × 3세트'],['티바로우','40kg · 8–12회 × 3세트'],['레터럴 로우 머신','한쪽 60–70kg · 8–12회 × 3세트'],['시티드로우','40–50kg · 10–15회 × 2세트']]},
+ {day:'목요일 · 어깨·팔',desc:'삼각근·이두·삼두 · 16세트',items:[['숄더프레스 머신','동일 기구에서 재평가 · 8–12회 × 3세트'],['사이드 레터럴 레이즈','재평가 · 12–20회 × 3세트'],['리어델트 머신','재평가 · 12–20회 × 3세트'],['이지바 컬','20–25kg · 8–12회 × 3세트'],['해머컬','10–12kg · 10–15회 × 2세트'],['케이블 프레스다운','재평가 · 10–15회 × 2세트']]},
+ {day:'토요일 · 가슴·등 B',desc:'반복 횟수 중심 보충 · 12세트',items:[['로드 체스트 머신','한쪽 40kg · 10–12회 × 3세트'],['체스트프레스','60–65kg · 10–15회 × 3세트'],['랫풀다운','50–60kg · 10–12회 × 3세트'],['티바로우','30–40kg · 10–12회 × 3세트']]}
+];
+function planKey(){return 'swl-hypertrophy-plan-v1-week-'+document.getElementById('planWeek').value;}
+function planChecks(){try{return JSON.parse(localStorage.getItem(planKey())||'{}')}catch{return {}}}
+function drawPlan(){
+ const el=document.getElementById('planDays');if(!el)return;
+ const done=planChecks();let total=0,checked=0;
+ el.innerHTML=PLAN.map((d,di)=>'<div class="plan-day"><h3>'+d.day+'</h3><div class="plan-note">'+d.desc+'</div>'+d.items.map((x,xi)=>{const id=di+'-'+xi;total++;if(done[id])checked++;return '<label class="plan-item'+(done[id]?' done':'')+'"><input type="checkbox" data-plan-id="'+id+'" '+(done[id]?'checked':'')+'><span><span class="plan-name">'+x[0]+'</span><span class="plan-detail" style="display:block">'+x[1]+'</span></span></label>'}).join('')+'</div>').join('');
+ document.getElementById('planCount').textContent=checked+' / '+total+'종목 완료 · 주차별로 별도 저장';
+ document.getElementById('planBar').style.width=(100*checked/total)+'%';
+}
+(function initPlan(){const select=document.getElementById('planWeek');for(let i=1;i<=8;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'주차';select.append(o)}try{select.value=localStorage.getItem('swl-plan-week')||'1'}catch{}select.addEventListener('change',()=>{try{localStorage.setItem('swl-plan-week',select.value)}catch{}drawPlan()});document.getElementById('planDays').addEventListener('change',e=>{const input=e.target.closest('[data-plan-id]');if(!input)return;const done=planChecks();done[input.dataset.planId]=input.checked;try{localStorage.setItem(planKey(),JSON.stringify(done))}catch{}drawPlan()});document.getElementById('planReset').addEventListener('click',()=>{if(confirm('선택한 주차의 체크를 초기화하시겠습니까?')){try{localStorage.removeItem(planKey())}catch{}drawPlan()}});drawPlan()})();
+
+/* ================= shell ================= */
+let tab = 'today';
+function showTab(t){
+  tab = t;
+  document.querySelectorAll('.tabbtn').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  $('v-today').hidden = t !== 'today'; $('v-journal').hidden = t !== 'journal'; $('v-stats').hidden = t !== 'stats'; $('v-plan').hidden = t !== 'plan';
+  if (t === 'plan') drawPlan(); if (t === 'journal') drawJournal(); if (t === 'stats') drawStatsTab(); if (t === 'today') drawToday();
+  window.scrollTo(0, 0);
+}
+document.querySelector('.tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+function refreshOthers(){
+  NEW = NEW.filter(s => !(s.id === cur.id)); if (cur.entries.length) NEW.push({id:cur.id, date:cur.date, loc:cur.loc, entries:cur.entries.map(e => ({...e}))});
+  rebuild();
+}
+function redrawAll(){ rebuild(); if (tab === 'today') drawToday(); if (tab === 'journal') drawJournal(); if (tab === 'stats') drawStatsTab(); if (tab === 'plan') drawPlan(); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+new MutationObserver(() => { redrawAll(); paintThemeBtns(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+NEW = overlayPending([]); rebuild(); loadCur(); drawToday(); paintThemeBtns();
+
+(async () => {
+  if (!window.claude || !claude.use) { storeState = 'off'; drawToday(); return; }
+  const [store, user, dl] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('downloads')]);
+  downloads = dl; drawBackup();
+  if (!store) { storeState = 'off'; drawToday(); return; }
+  db = store; canWrite = user ? await user.isOwner() : false;
+  storeState = canWrite ? 'ready' : 'readonly';
+  let first = true;
+  db.collection('sessions').onSnapshot(snap => {
+    NEW = overlayPending(snap.docs.filter(d => d.exists).map(d => { const v = d.data(); return {id:d.id, date:v.date, loc:v.loc||'', entries:(v.entries||[]).map(normEntry)}; }).filter(s => s.date && s.entries.length));
+    rebuild();
+    if (first || !PENDING[cur.id]) { const keepActive = activeKey; loadCur(); activeKey = keepActive; }
+    if (first) flush();
+    first = false;
+    if (tab === 'today') drawToday(); else if (tab === 'journal') drawJournal(); else if (tab === 'plan') drawPlan(); else drawStatsTab();
+  }, () => { saveErr = '저장된 기록을 불러오지 못했어요. 페이지를 다시 열어 주세요.'; drawStatus(); });
+  drawToday();
+})();
+</script>
+
+</body></html>
